@@ -131,9 +131,9 @@ and intelligence databases remain private.
 
 ## Development Team
 
-- Nizar Haddad
-- Charbel Tannous
-- Mohamad Chakaroun
+- [Nizar Haddad](https://github.com/Nizar1Haddad)
+- [Charbel Tannous](https://github.com/Chablex012)
+- [Mohamad Chakaroun](https://github.com/MCHAKZ)
 
 American University of Science and Technology
 
