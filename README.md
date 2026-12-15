@@ -64,56 +64,37 @@ The research hypothesis remains subject to empirical evaluation.
 
 ```mermaid
 flowchart TD
-    A[Public Intelligence Sources] --> B[Collection and Enrichment]
-    B --> C[(Intelligence Database)]
+    A["Public Intelligence Sources"]
+    B["Collection and Enrichment"]
+    C["NODE-01 - Central Intelligence Engine<br/>SQLite - Local Analysis - Orchestration<br/>Qwen2.5 1.5B - Primary<br/>Gemma 4 E2B - Secondary<br/>Nomic Embed Text - Installed"]
+    D["Prepared Evidence and Jobs"]
+    E["NODE-02 - CPU Worker<br/>Gemma 4 E4B"]
+    F["NODE-03 - GPU Worker<br/>Qwen3 4B Instruct"]
+    G["Evidence Validation and Model Comparison"]
+    H["Cross-Domain Correlation"]
+    I["Human Review and Command Center"]
 
-    subgraph N1["NODE-01 · Local Intelligence Engine"]
-        D[Local Analysis]
-        Q1["Qwen2.5 1.5B - Primary"]
-        G1["Gemma 4 E2B - Secondary"]
-        EM["Nomic Embed Text - Installed"]
-        O[CTI Scheduler and Orchestrator]
-
-        D --> Q1
-        D --> G1
-    end
-
+    A --> B --> C
     C --> D
-    Q1 --> C
-    G1 --> C
+    D --> E
+    D --> F
+    E --> G
+    F --> G
+    C --> H
+    G --> I
+    H --> I
 
-    C --> O
-    C --> CR[Cross-Domain Correlation]
-
-    O --> E[Prepared Evidence and Jobs]
-
-    subgraph N2["NODE-02 · CPU Worker"]
-        G2[Gemma 4 E4B]
-    end
-
-    subgraph N3["NODE-03 · GPU Worker"]
-        Q3[Qwen3 4B Instruct]
-    end
-
-    E --> G2
-    E --> Q3
-
-    G2 --> V[Evidence Validation]
-    Q3 --> V
-    V --> CP[Dual-Model Comparison]
-    CP --> HR[Human Review and Command Center]
-    CR --> HR
-    C --> HR
-
-    classDef qwen fill:#193655,stroke:#6396d8,color:#e5efff
+    classDef source fill:#243247,stroke:#71839d,color:#e1e8f4
+    classDef central fill:#172f49,stroke:#6396d8,color:#e5efff
     classDef gemma fill:#35294f,stroke:#a18bd2,color:#eee5ff
-    classDef embed fill:#293e39,stroke:#6fae92,color:#e0fff0
-    classDef validation fill:#203c32,stroke:#6fae92,color:#e0fff0
+    classDef qwen fill:#193655,stroke:#6396d8,color:#e5efff
+    classDef review fill:#203c32,stroke:#6fae92,color:#e0fff0
 
-    class Q1,Q3 qwen
-    class G1,G2 gemma
-    class EM embed
-    class V,CP validation
+    class A,B,D source
+    class C central
+    class E gemma
+    class F qwen
+    class G,H,I review
 ```
 
 ### AI Model Inventory
