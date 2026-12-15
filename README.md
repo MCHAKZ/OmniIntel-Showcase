@@ -62,40 +62,11 @@ The research hypothesis remains subject to empirical evaluation.
 
 **Three computers. Four language models. One embedding model. One intelligence platform.**
 
-```mermaid
-flowchart TD
-    A["Public Intelligence Sources"]
-    B["Collection and Enrichment"]
-    C["NODE-01 - Central Intelligence Engine<br/>SQLite - Local Analysis - Orchestration<br/>Qwen2.5 1.5B - Primary<br/>Gemma 4 E2B - Secondary<br/>Nomic Embed Text - Installed"]
-    D["Prepared Evidence and Jobs"]
-    E["NODE-02 - CPU Worker<br/>Gemma 4 E4B"]
-    F["NODE-03 - GPU Worker<br/>Qwen3 4B Instruct"]
-    G["Evidence Validation and Model Comparison"]
-    H["Cross-Domain Correlation"]
-    I["Human Review and Command Center"]
+<div align="center">
 
-    A --> B --> C
-    C --> D
-    D --> E
-    D --> F
-    E --> G
-    F --> G
-    C --> H
-    G --> I
-    H --> I
+<img src="docs/architecture.svg" width="100%" alt="OMNI-INTEL distributed intelligence architecture">
 
-    classDef source fill:#243247,stroke:#71839d,color:#e1e8f4
-    classDef central fill:#172f49,stroke:#6396d8,color:#e5efff
-    classDef gemma fill:#35294f,stroke:#a18bd2,color:#eee5ff
-    classDef qwen fill:#193655,stroke:#6396d8,color:#e5efff
-    classDef review fill:#203c32,stroke:#6fae92,color:#e0fff0
-
-    class A,B,D source
-    class C central
-    class E gemma
-    class F qwen
-    class G,H,I review
-```
+</div>
 
 ### AI Model Inventory
 
