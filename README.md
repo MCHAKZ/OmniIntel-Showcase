@@ -1,165 +1,182 @@
 <div align="center">
 
-<img src="assets/logo.png" width="180" alt="OMNI-INTEL">
+<img src="assets/logo.png" width="180" alt="OMNI-INTEL emblem">
 
 # O M N I - I N T E L
 
 ### Intelligence Without Boundaries
 
-Democratizing intelligence through accessible artificial intelligence.
+**Making AI-assisted intelligence analysis more accessible through affordable computing.**
 
-![Status](https://img.shields.io/badge/Status-Working_Prototype-16a34a?style=for-the-badge)
-![Research](https://img.shields.io/badge/Project-Academic_Research-2563eb?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-v0.4.0-2563eb?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Research_Prototype-16a34a?style=for-the-badge)
 ![AI](https://img.shields.io/badge/AI-Local_Inference-9333ea?style=for-the-badge)
-![Architecture](https://img.shields.io/badge/Architecture-Distributed-475569?style=for-the-badge)
+![Architecture](https://img.shields.io/badge/Architecture-Distributed-2563eb?style=for-the-badge)
+![Research](https://img.shields.io/badge/Research-Technical_Evaluation_Next-475569?style=for-the-badge)
+
+[Overview](#overview) · [Research](#research) · [Capabilities](#core-capabilities) · [Roadmap](#development-roadmap) · [Team](#development-team)
 
 </div>
 
 ---
 
-## About OMNI-INTEL
+## Overview
 
-OMNI-INTEL is a multidisciplinary intelligence platform
-developed as an undergraduate senior project.
+OMNI-INTEL is a university research prototype that brings cybersecurity, geopolitics,
+business and media intelligence into a unified analytical environment.
 
-It brings together publicly available information,
-local artificial intelligence and distributed computing
-to support accessible, evidence-driven intelligence analysis.
+The platform collects and organizes publicly available information, supports
+AI-assisted investigation, preserves evidence and presents potential relationships
+through an interactive command center. Local inference and distributed computing
+allow it to explore analytical workflows on accessible hardware rather than
+assuming enterprise-scale infrastructure.
 
-Our vision is to make advanced intelligence capabilities
-more accessible without requiring expensive computing infrastructure.
+Its objective is to support human judgment, not replace it.
 
 ## Research
 
-### Democratizing Intelligence: Bridging Information Inequality Through Accessible Artificial Intelligence
+**Democratizing Intelligence: Bridging Information Inequality Through Accessible AI**
 
-**Primary Research Question**
+Access to intelligence depends on more than information availability. It also
+depends on the time, resources and expertise required to interpret that information.
+OMNI-INTEL examines whether affordable, locally hosted AI can reduce these barriers.
 
-> To what extent can affordable and accessible artificial intelligence reduce information inequality between resource-limited individuals and well-resourced institutions?
+The research considers two broad questions:
 
-**Secondary Research Question**
+- To what extent can accessible AI reduce analytical barriers between resource-limited
+  individuals and better-resourced institutions?
+- How can AI-assisted multi-domain intelligence help non-experts interpret
+  complex information while preserving appropriate uncertainty and human judgment?
 
-> How can AI-powered multi-domain intelligence platforms empower non-experts to make informed decisions in complex information environments?
+Cyber threat intelligence is the primary technical evaluation domain, supported
+by selected cross-domain scenarios. Future evaluation will compare evidence
+quality, accuracy, analytical efficiency, resource requirements and accessibility
+against appropriate alternatives. Research methods and participant activities
+remain subject to academic review and applicable approvals.
 
-OMNI-INTEL serves as the practical implementation
-of this research.
+## Intelligence domains
 
-The project investigates accessibility, affordability,
-information quality, computational efficiency and reliability.
+| Domain | Analytical focus |
+| --- | --- |
+| Cybersecurity | Vulnerabilities, threat activity, technical indicators and defensive context |
+| Geopolitics | Regional developments, policy, alliances and international events |
+| Business | Organizations, markets, supply chains and operational disruption |
+| Media | News coverage, source context and connections between reports |
 
-The research hypothesis remains subject to empirical evaluation.
+## Core capabilities
 
-## Intelligence Domains
+| Capability | Purpose |
+| --- | --- |
+| Intelligence aggregation | Organize publicly available information across domains |
+| AI-assisted investigation | Extract structured findings from supplied evidence |
+| Distributed analysis | Coordinate independent passes by local AI models |
+| Evidence and provenance | Preserve quotations and source references; retain unknown findings |
+| Model comparison | Surface agreements, candidate findings and disagreements for review |
+| Historical intelligence | Preserve versioned dossiers and revisit cases when evidence changes |
+| Link Analysis | Explore evidence-supported relationships, connected reports and timelines |
+| Command center | Present intelligence, investigation status and analytical context in one interface |
 
-| Domain | Focus |
-|---|---|
-| Cybersecurity | Threat intelligence and defensive analysis |
-| Geopolitics | International affairs and strategic developments |
-| Business | Economic and organizational intelligence |
-| Media | Information coverage and contextual analysis |
+For cybersecurity investigations, the analytical framework considers **WHO**, **HOW**,
+**WHAT** and **WHY**, with separate **PROTECT** guidance for defensive review.
+Recommendations require applicability checks and human verification.
 
-## Conceptual Architecture
+## System architecture
 
-**Three computers. Four language models. One embedding model. One intelligence platform.**
+[View the architecture illustration](docs/architecture.svg).
 
-<div align="center">
+The platform uses a three-node architecture. A controller coordinates collection,
+scheduling, validation, archival and presentation. Two analytical workers perform
+separate evidence-based investigations using locally hosted models. A comparison
+layer preserves candidate findings and disagreement rather than treating model
+agreement as proof of truth.
 
-<img src="docs/architecture.svg" width="100%" alt="OMNI-INTEL distributed intelligence architecture">
+```mermaid
+flowchart TD
+    S["Publicly available sources"] --> C["Collection and preparation"]
+    C --> O["Central intelligence controller"]
+    O --> A["Local analysis worker A"]
+    O --> B["Local analysis worker B"]
+    A --> V["Evidence validation and comparison"]
+    B --> V
+    V --> H["Versioned intelligence archive"]
+    H --> D["Command center and Link Analysis"]
+    V --> R["Analyst review"]
+```
 
-</div>
+The diagram describes the conceptual workflow, not the private deployment topology.
 
-### AI Model Inventory
+## Latest milestone — v0.4.0
 
-| Node | Model | Responsibility |
-|---|---|---|
-| NODE-01 | Qwen2.5 1.5B | Configured primary local analysis model |
-| NODE-01 | Gemma 4 E2B | Configured secondary local analysis model |
-| NODE-01 | Nomic Embed Text | Installed embedding model for semantic representation |
-| NODE-02 | Gemma 4 E4B | Distributed CTI investigation |
-| NODE-03 | Qwen3 4B Instruct | Distributed CTI investigation |
+**Stabilization & Research Readiness · 19 December 2026**
 
-The infrastructure contains four generative language models
-and one embedding model across three physical computers.
+This milestone strengthens the existing prototype and establishes a foundation
+for controlled technical evaluation.
 
-The NODE-01 generative models are installed and referenced
-in the development backend. Nomic Embed Text is installed;
-its active runtime integration remains to be verified.
+- **Distributed processing:** automatic investigation scheduling, bounded retries,
+  interruption recovery and worker-state monitoring.
+- **Intelligence quality:** structured outputs, evidence validation, conservative
+  semantic review and preservation of valid findings during corrections.
+- **Historical intelligence:** persistent, versioned dossiers and integrity checks.
+- **Correlation:** evidence-gated Link Analysis, with contextual treatment of time
+  and geography and clearer distinction between related reports and shared incidents.
+- **Reliability and deployment:** targeted regression checks, database backups,
+  dashboard and API verification, and documented recovery procedures.
 
-The two distributed CTI models have successfully completed
-automated investigations.
+The release-candidate audit recorded **33 passed engineering checks, zero failures
+and zero warnings**, with deferred validation items documented separately.
+These checks establish the milestone's operational readiness within its tested
+scope; they are not formal research results or a production reliability guarantee.
 
-Model selection and scheduling allow the project to explore
-the allocation of AI workloads across resource-constrained
-computing infrastructure.
+## Development roadmap
 
-## Technical Highlights
+| Milestone | Focus | Status |
+| --- | --- | --- |
+| v0.3.0 | Architecture and intelligence exploration | Versioned |
+| v0.4.0 | Stabilization and research readiness | Released |
+| v0.5.0 | Technical evaluation and intelligence quality | Next |
+| v0.6.0 | Human evaluation and accessibility | Planned |
+| v1.0.0 | Research completion and documented findings | Planned |
 
-- Distributed AI inference using repurposed computers.
-- Four locally hosted Gemma and Qwen language models.
-- Nomic Embed Text embedding model installed on the central node.
-- Lightweight local analysis and specialized distributed investigations.
-- Automated intelligence collection and prioritization.
-- Evidence-driven cybersecurity investigations.
-- Structured AI output validation.
-- Bounded automatic correction of invalid model responses.
-- Dual-model intelligence comparison.
-- Interactive intelligence command center.
-- Automated historical intelligence enrichment.
+
 
 ## Technology
 
-| Layer | Technology |
-|---|---|
-| Backend | Python and FastAPI |
-| Artificial Intelligence | Ollama, Qwen2.5 1.5B, Gemma 4 E2B, Gemma 4 E4B, Qwen3 4B Instruct |
-| Embeddings | Nomic Embed Text (installed; runtime use pending verification) |
-| Data Management | SQLite |
-| Frontend | HTML, CSS and JavaScript |
-| Infrastructure | Linux and Windows |
-| Version Control | Git and GitHub |
+**Python · SQLite · Local AI inference · Web technologies · Linux and Windows**
 
-## Development Milestones
+The implementation emphasizes lightweight components, structured data, local
+computing and reproducible development. Exact runtime configurations, deployment
+details and implementation artifacts are maintained privately.
 
-- Initial working intelligence platform.
-- Multi-domain intelligence integration.
-- Distributed local AI infrastructure.
-- Successful investigations using two independent models.
-- Automated historical vulnerability investigations.
-- Automatic structured-output recovery.
-- Verified unattended processing on both AI workers.
+## Responsible intelligence
 
-## Research Roadmap
+- Findings should remain traceable to their evidence.
+- Exact quotation validation is not the same as factual or semantic verification.
+- Agreement between models is not independent corroboration.
+- Quantified relationship strength is heuristic, not a probability of causation.
+- Uncertainty, incomplete evidence and conflicting findings should remain visible.
+- Defensive guidance requires human review; the prototype does not automate remediation.
 
-- Evaluate intelligence quality and evidence accuracy.
-- Benchmark computational efficiency and operating costs.
-- Improve cross-domain correlation.
-- Evaluate accessibility for non-expert users.
-- Measure information-access improvements.
-- Prepare academic findings and demonstrations.
+OMNI-INTEL is an academic research prototype, not a certified intelligence service,
+a live public dashboard or a substitute for professional judgment.
 
-## Responsible Intelligence
+## Repository scope
 
-OMNI-INTEL is designed for lawful, defensive
-and research-oriented intelligence analysis.
+This public repository is the **project showcase**. It contains curated project
+documentation and approved visual assets. The implementation, runtime state,
+credentials and internal research materials are maintained separately and are
+not distributed through this repository.
 
-AI-generated findings require appropriate verification.
-Model agreement does not constitute independent proof.
+## Development team
 
-This repository is a public project showcase.
-The implementation repository, operational configurations
-and intelligence databases remain private.
+| Developer | Programme |
+| --- | --- |
+| [Nizar Haddad](https://github.com/Nizar1Haddad) | Information and Communications Technology |
+| [Charbel Tannous](https://github.com/Chablex012) | Information and Communications Technology |
+| [Mohamad Chakaroun](https://github.com/MCHAKZ) | Information and Communications Technology |
 
-## Development Team
+**American University of Science and Technology (AUST)**
 
-- [Nizar Haddad](https://github.com/Nizar1Haddad)
-- [Charbel Tannous](https://github.com/Chablex012)
-- [Mohamad Chakaroun](https://github.com/MCHAKZ)
-
-American University of Science and Technology
-
-Information and Communications Technology
-
-Senior Project
+Senior Project · Information and Communications Technology
 
 ---
 
@@ -167,8 +184,6 @@ Senior Project
 
 **OMNI-INTEL**
 
-*Intelligence Without Boundaries*
-
-Copyright 2026 OMNI-INTEL Development Team.
+*Intelligence Without Boundaries.*
 
 </div>
